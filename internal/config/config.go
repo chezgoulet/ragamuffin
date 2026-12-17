@@ -719,6 +719,11 @@ func Load() (*Config, error) {
 		cfg.PEDryRun = false
 	}
 
+	// PE dry-run defaults to true; set RAGAMUFFIN_PE_LIVE=true to disable.
+	if cfg.PELive {
+		cfg.PEDryRun = false
+	}
+
 	// Parse vaults root for multi-tenant path validation
 	cfg.VaultsRoot = os.Getenv("RAGAMUFFIN_VAULTS_ROOT")
 
