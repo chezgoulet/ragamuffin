@@ -127,7 +127,9 @@ func (s *Server) mcpDispatch(ctx context.Context, toolName string, args map[stri
 // toolProfileMap assigns each base tool name to its profile set.
 // Tools not listed default to "full"-only.
 var toolProfileMap = map[string][]string{
-	// core (7): essential tools every agent needs
+	// core (8): essential tools every agent needs. PR #872 adds memory.context
+	// here as the reconstructive entry point (it replaces context_bundle, which
+	// #874 keeps full-only while deprecated).
 	"recall":    {"core", "session", "analyst", "graph"},
 	"ask":       {"core", "session", "analyst", "graph"},
 	"store":     {"core", "session", "analyst", "graph"},
